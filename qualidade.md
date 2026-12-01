@@ -19,17 +19,17 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-Números de 01/12/2026 (bloco 10E):
+Números de 01/12/2026 (bloco 10B):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.359 | 81% |
-| Integração | Testcontainers, Supertest | 681 | 16% |
+| Unitário | Vitest, Testing Library | 3.307 | 80% |
+| Integração | Testcontainers, Supertest | 678 | 16% |
 | Contrato | Pact | 73 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 56 | |
-| **Total** | | **4.169** | |
+| **Total** | | **4.114** | |
 
-A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos sete pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria e parceiros), com 7.429 mutantes avaliados.
+A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos sete pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria e parceiros), com 7.199 mutantes avaliados.
 
 ### Como a mutação cabe no orçamento
 
@@ -55,6 +55,8 @@ Alguns testes não testam o produto: testam o próprio projeto. Cada um nasceu d
 | Caracteres invisíveis | Caracteres de controle e de direção de texto escondidos no código (Trojan Source) |
 | Vitrine em dia | Esta vitrine ficar para trás, apontar para fora de si mesma ou citar algo privado |
 | Esteira econômica | Uma economia de minutos esconder resultado (cache num teste que lê arquivos de fora do pacote, relatório completo guardado só quando tudo passa) ou um gate sumir do caminho curto da documentação |
+| Contratos sem sobra | Uma interação removida do teste do consumidor continuar no contrato e cobrar do provedor uma rota que não existe mais |
+| Mesmo ambiente nos testes | Os testes de integração rodarem com outra versão do banco ou outro comando de armazenamento que o ambiente local e o pipeline |
 
 ## Quality gates
 
@@ -108,6 +110,7 @@ Exemplos:
 | Quebra de contrato entre serviços | 12 | Pact bloqueando o merge |
 | Entrada inválida corrompendo o domínio | 9 | Objetos de valor com casos de borda, validação retornando 400, mutação |
 | Segredo exposto no repositório | 10 | gitleaks no pre-commit e no CI |
+| Remoção de código apagando uma regra que ainda vale | 8 | Suíte completa antes e depois, mutação completa dos pacotes alterados e lista de cada teste removido, com o motivo |
 
 Cada risco aponta para os testes que o cobrem, e a matriz é revisada a cada bloco.
 

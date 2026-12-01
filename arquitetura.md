@@ -43,7 +43,7 @@ flowchart TB
     rabbit -.-> audit & users
 ```
 
-Próximos blocos: portal do parceiro (10B), contatos (leads) com LGPD, ambiente completo em containers e testes de segurança dinâmicos. A situação de cada bloco está na [linha do tempo](linha-do-tempo.md).
+Próximos blocos: contatos (leads) com LGPD, ambiente completo em containers e testes de segurança dinâmicos. O portal do parceiro saiu do roteiro no bloco 10B: o parceiro não tem login, e a plataforma não controla estoque. A situação de cada bloco está na [linha do tempo](linha-do-tempo.md).
 
 ## Decisões que moldam a qualidade
 

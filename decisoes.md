@@ -2,7 +2,7 @@
 
 [← Voltar ao início](README.md)
 
-Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetura): o contexto, as alternativas consideradas, a escolha, as consequências e como migrar no futuro. Em 01/12/2026 eram 38. Estas são as que mais mostram o raciocínio por trás da qualidade.
+Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetura): o contexto, as alternativas consideradas, a escolha, as consequências e como migrar no futuro. Em 01/12/2026 eram 39. Estas são as que mais mostram o raciocínio por trás da qualidade.
 
 | ADR | Decisão | Por quê |
 |---|---|---|
@@ -25,6 +25,7 @@ Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetur
 | 0036 | **Fotos e plantas: o espaço público espelha o que está no ar** | Envio e escolha separados, a escolha só aceita imagens do próprio empreendimento, e uma peça só copia ao publicar e retira ao despublicar: copiar antes de gravar, retirar depois |
 | 0037 | **Parceiros e canais de venda: contador sem dado pessoal e sem trampolim** | O botão do parceiro passa por um contador no próprio site, que leva só ao destino gravado pela construtora: nunca a um endereço vindo da URL. A tabela de cliques não tem coluna para dado pessoal, e dois exclusivos ao mesmo tempo passam só um, por uma trava no banco testada em corrida |
 | 0038 | **Esteira econômica: provar cada versão do código uma vez** | A cota gratuita de 2.000 minutos do GitHub Actions acabou em 26/11/2026. Em vez de rodar menos testes, a esteira passou a mudar onde, quando e quantas vezes cada verificação roda: reaproveita resultados de entradas idênticas, roda o caminho curto quando só a documentação muda e guarda o relatório completo para quando algo falha. Nenhum gate saiu |
+| 0039 | **Revisão de escopo: parceiro sem login e plataforma sem controle de estoque** | O dono do produto revisou a ideia do projeto e o código acompanhou: saíram os perfis de parceiro e de corretor, o item "Portal de parceiros" do pacote e a situação das unidades. Uma remoção também é mudança de risco: cada teste removido foi listado com o motivo, e a mutação rodou completa nos pacotes alterados para provar que nenhuma regra que ainda vale foi junto |
 
 ## O padrão de um ADR
 

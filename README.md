@@ -9,19 +9,19 @@ Esta vitrine mostra **como a qualidade foi construída**, não só o resultado.
 
 ## Em 30 segundos
 
-Números de 01/12/2026, depois do bloco 10E (pull request #29):
+Números de 01/12/2026, depois do bloco 10B (pull request #32):
 
 | O quê | Resultado |
 |---|---|
-| Testes automatizados | **4.169** |
-| Formato da pirâmide | 81% unitário · 16% integração · 3% contrato e E2E |
-| Mutation score (StrykerJS) | **100%** em sete pacotes (7.429 mutantes avaliados) |
+| Testes automatizados | **4.114** (o bloco 10B removeu funcionalidade, e os testes dela saíram junto, cada um com o motivo) |
+| Formato da pirâmide | 80% unitário · 16% integração · 3% contrato e E2E |
+| Mutation score (StrykerJS) | **100%** em sete pacotes (7.199 mutantes avaliados) |
 | Testes de contrato (Pact) | 73, entre o site, o painel e os serviços |
 | E2E (Playwright + axe) | 56 jornadas, **zero** violações graves de acessibilidade; toda semana em 4 navegadores |
 | Isolamento entre construtoras | Suíte obrigatória `@isolamento` em todo endpoint com dados de cliente |
-| Decisões registradas | 38 ADRs (registros de decisão de arquitetura) |
+| Decisões registradas | 39 ADRs (registros de decisão de arquitetura) |
 | Gates no CI | 11, incluindo cobertura, mutação, contratos, acessibilidade e segredos |
-| Guardas do repositório | 8 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, rótulos, caracteres invisíveis e esta vitrine |
+| Guardas do repositório | 10 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
 
 Esta vitrine é revista a cada bloco, e um teste no pipeline barra o pull request se ela ficar para trás. Veja a [linha do tempo](linha-do-tempo.md).
 
@@ -40,7 +40,8 @@ Além do site público, já existem:
 - o catálogo para todos os segmentos (residencial, empresarial, industrial e loteamentos), com venda e locação, busca, paginação e importação de unidades por planilha;
 - a personalização do site pela própria construtora: identidade visual, textos, contatos, redes e seções, com rascunho, pré-visualização, publicação, histórico e restauração;
 - o envio de logo, ícone da aba, capa e imagem de compartilhamento: cada imagem é conferida pelo conteúdo, refeita no servidor sem a localização GPS da foto e fica privada até a publicação;
-- as fotos e plantas dos empreendimentos, pelo mesmo caminho seguro, em tamanhos prontos para cada aparelho, e fora do ar quando o empreendimento é despublicado.
+- as fotos e plantas dos empreendimentos, pelo mesmo caminho seguro, em tamanhos prontos para cada aparelho, e fora do ar quando o empreendimento é despublicado;
+- a seção "Onde comprar ou alugar" na página do empreendimento: a construtora escolhe quem vende cada empreendimento, e o site leva ao anúncio do parceiro, contando os cliques sem guardar dado pessoal. O parceiro não tem login, e a plataforma não controla estoque: a disponibilidade fica com quem vende.
 
 <details>
 <summary>Mais telas: página do empreendimento, login e documentação da API</summary>
@@ -88,6 +89,8 @@ Teste bom é o que encontra problema. Alguns exemplos reais:
 | O pipeline gastou 2.042 dos 2.000 minutos gratuitos de novembro e parou em 26/11; nenhum merge passou sem verificação | **Relatório de consumo do GitHub** e leitura dos jobs recusados | Cada versão do código passou a ser provada uma vez, sem tirar nenhum gate, e cada execução mostra o consumo do mês, com aviso a partir de 70% |
 | Com o sexto bucket do projeto, o armazenamento voltou a não caber no disco pequeno: o mesmo defeito que já tinha derrubado o pipeline duas vezes | **Integração**, com disco limitado a 2 GB, antes de chegar ao pipeline | Volumes de 32 MB em todos os lugares; o teste falhava com 64 MB e passa com 32 MB |
 | Um leitor de tela ouviria "Ver anúnciode Imobiliária…": o espaço antes do texto escondido se perdia | **Unitário** do componente, pelo nome acessível do link | O botão ganhou um rótulo acessível que começa pelo texto visível |
+| O cache do Turborepo dava verde às guardas do repositório reaproveitando um resultado antigo: elas leem arquivos de fora do próprio pacote, que a chave do cache não considerava. Com um ADR novo e a vitrine desatualizada, o portão local passava | **Revisão** do resultado, rodando a guarda da vitrine sozinha | As guardas passaram a rodar sempre, sem cache, com um teste-guarda que falhava antes da correção |
+| A importação de unidades passou a devolver um campo novo (os avisos), mas a documentação OpenAPI da API não o descrevia | **Integração**, com um teste novo que compara os campos documentados com os devolvidos | Campo documentado; o teste falhava antes |
 | Esta vitrine ficou quatro blocos sem atualização, porque dependia de alguém lembrar | **Revisão do dono do produto** | A revisão entrou no ritual de cada bloco, com teste-guarda e publicação automática no merge |
 
 ## Navegue pela vitrine

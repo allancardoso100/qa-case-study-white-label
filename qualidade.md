@@ -19,17 +19,15 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-| Camada | Ferramentas | Testes | Parcela |
-|---|---|---:|---:|
-Números de 26/11/2026 (bloco 10A):
+Números de 01/12/2026 (bloco 10E):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.310 | 80% |
-| Integração | Testcontainers, Supertest | 681 | 17% |
+| Unitário | Vitest, Testing Library | 3.359 | 81% |
+| Integração | Testcontainers, Supertest | 681 | 16% |
 | Contrato | Pact | 73 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 56 | |
-| **Total** | | **4.120** | |
+| **Total** | | **4.169** | |
 
 A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos sete pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria e parceiros), com 7.429 mutantes avaliados.
 
@@ -39,6 +37,7 @@ A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mut
 - Depois de cada merge, toda semana e sob pedido, ela roda **completa**.
 - **Alterou o que já existe, revisa os testes:** quando um pull request muda código que já existia, os testes de todas as camadas são revistos e a mutação do pacote roda completa.
 - O pipeline avisa quando uma rodada passa de 12 minutos, com folga antes do limite de 20.
+- Desde o bloco 10E, os pacotes de mutação curta dividem uma máquina, um depois do outro: menos instalações e menos minutos cobrados, com os mesmos mutantes.
 
 A história de como chegamos aqui está no [case da mutação no pipeline](cases/mutacao-no-ci.md).
 
@@ -55,6 +54,7 @@ Alguns testes não testam o produto: testam o próprio projeto. Cada um nasceu d
 | Rótulos do histórico | Uma ação nova aparecer no painel com o código técnico em vez do texto em português |
 | Caracteres invisíveis | Caracteres de controle e de direção de texto escondidos no código (Trojan Source) |
 | Vitrine em dia | Esta vitrine ficar para trás, apontar para fora de si mesma ou citar algo privado |
+| Esteira econômica | Uma economia de minutos esconder resultado (cache num teste que lê arquivos de fora do pacote, relatório completo guardado só quando tudo passa) ou um gate sumir do caminho curto da documentação |
 
 ## Quality gates
 

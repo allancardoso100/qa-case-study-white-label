@@ -3,7 +3,7 @@
 > Vitrine pública de um projeto pessoal, mantida por **Allan Cardoso Messias** (QA Sênior).
 > O código-fonte fica em repositório privado. **Acesso completo sob solicitação**, pelo [LinkedIn](https://www.linkedin.com/in/allan-messias-23a16a11b).
 
-Uma única base de código que publica o site de várias construtoras, cada uma com sua marca, seu domínio e seu portfólio de empreendimentos. Construí o projeto com um agente de IA (Claude Code), no papel de dono do produto e responsável pela qualidade: eu defini as regras, o agente escreveu o código, e nada chegou à `main` sem passar pelos testes e pela minha aprovação.
+Uma única base de código que publica o site de várias construtoras, cada uma com sua marca, seu domínio e seu portfólio de empreendimentos. Construí o projeto com um agente de IA (Claude Code), no papel de dono do produto e responsável pela qualidade: eu defini as regras, o agente escreveu o código, e nada chega à `main` sem passar pelos testes e pelas regras de merge que eu defini.
 
 Esta vitrine mostra **como a qualidade foi construída**, não só o resultado.
 
@@ -19,7 +19,7 @@ Números de 02/12/2026, depois do bloco 10E (pull request #34):
 | Testes de contrato (Pact) | 73, entre o site, o painel e os serviços |
 | E2E (Playwright + axe) | 56 jornadas, **zero** violações graves de acessibilidade; em todo pull request com código, sem filtro, e toda semana em 4 navegadores |
 | Isolamento entre construtoras | Suíte obrigatória `@isolamento` em todo endpoint com dados de cliente |
-| Decisões registradas | 40 ADRs (registros de decisão de arquitetura) |
+| Decisões registradas | 41 ADRs (registros de decisão de arquitetura) |
 | Gates no CI | 11, incluindo cobertura, mutação, contratos, acessibilidade e segredos |
 | Guardas do repositório | 10 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
 
@@ -56,7 +56,7 @@ Além do site público, já existem:
 
 ## Meu papel
 
-- **Regras do jogo:** defini as convenções que o agente segue em toda sessão: arquitetura, pirâmide de testes, quality gates, Conventional Commits e o ritual de cada entrega (branch → testes → relatório → PR → merge só com a minha aprovação).
+- **Regras do jogo:** defini as convenções que o agente segue em toda sessão: arquitetura, pirâmide de testes, quality gates, Conventional Commits e o ritual de cada entrega (branch → testes → relatório → PR → merge). Até 02/12/2026, cada merge esperou a minha aprovação; depois, com a esteira madura, autorizei o agente a fazer o merge sozinho, só com todos os gates verdes.
 - **Planos antes do código:** cada bloco começou com um plano em linguagem de negócio, aprovado por mim, com as decisões novas destacadas.
 - **Estratégia de testes e riscos:** defini os critérios e aprovei a estratégia, os gates e a matriz de riscos que guiam onde testar mais.
 - **Sem atalhos:** teste afrouxado, `retry` para esconder instabilidade ou meta rebaixada nunca foram aceitos como solução.

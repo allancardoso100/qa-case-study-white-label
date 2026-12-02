@@ -2,7 +2,7 @@
 
 [← Voltar ao início](README.md)
 
-Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetura): o contexto, as alternativas consideradas, a escolha, as consequências e como migrar no futuro. Em 02/12/2026 eram 40. Estas são as que mais mostram o raciocínio por trás da qualidade.
+Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetura): o contexto, as alternativas consideradas, a escolha, as consequências e como migrar no futuro. Em 02/12/2026 eram 41. Estas são as que mais mostram o raciocínio por trás da qualidade.
 
 | ADR | Decisão | Por quê |
 |---|---|---|
@@ -27,6 +27,7 @@ Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetur
 | 0038 | **Esteira econômica: provar cada versão do código uma vez** | A cota gratuita de 2.000 minutos do GitHub Actions acabou em 26/11/2026. Em vez de rodar menos testes, a esteira passou a mudar onde, quando e quantas vezes cada verificação roda: reaproveita resultados de entradas idênticas, roda o caminho curto quando só a documentação muda e guarda o relatório completo para quando algo falha. Nenhum gate saiu |
 | 0039 | **Revisão de escopo: parceiro sem login e plataforma sem controle de estoque** | O dono do produto revisou a ideia do projeto e o código acompanhou: saíram os perfis de parceiro e de corretor, o item "Portal de parceiros" do pacote e a situação das unidades. Uma remoção também é mudança de risco: cada teste removido foi listado com o motivo, e a mutação rodou completa nos pacotes alterados para provar que nenhuma regra que ainda vale foi junto |
 | 0041 | **Esteira econômica, fases 2 e 3: só o que mudou, uma vez** | Cada pull request roda só os pacotes que a mudança afeta, mas as fronteiras que o filtro não enxerga (contratos entre serviços, jornadas E2E e regras de arquitetura) rodam sempre inteiras, e qualquer arquivo de configuração força tudo. O merge de uma branch atualizada não repete o pipeline: a esteira confere que o conteúdo é idêntico ao que já passou. As camadas pesadas podem rodar num computador próprio, com código de terceiros sempre fora dele e recuo automático para o GitHub |
+| 0042 | **Merge pelo agente, só com todos os gates verdes** | Com a esteira madura, a aprovação a cada merge virou espera sem decisão nova. O dono do produto autorizou o agente a mesclar sozinho, com quatro condições conferidas a cada vez: CI e segurança verdes no último commit, job a job; branch em dia; relatório completo; e nenhum pedido para segurar. Decisões de produto, de escopo e de quality gate continuam com ele |
 
 ## O padrão de um ADR
 

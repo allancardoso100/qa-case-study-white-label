@@ -11,7 +11,7 @@ Este projeto foi construído com o **Claude Code**, um agente de IA que lê o re
 | Decido o que o produto faz e para quem | Propõe o plano de cada bloco, com alternativas e recomendação para cada decisão |
 | Aprovo o plano antes de qualquer código | Implementa, escreve os testes e a documentação |
 | Defino as regras de qualidade e os gates | Roda a pirâmide inteira e corrige o que falha |
-| Aprovo cada merge e reviso os relatórios | Abre o PR com relatório e espera a aprovação |
+| Defino as regras de merge e reviso os relatórios (aprovei cada merge até 02/12/2026) | Abre o PR com relatório e faz o merge só com todos os gates verdes |
 
 ## As regras que o agente segue
 
@@ -22,7 +22,7 @@ Ficam num arquivo de instruções (`CLAUDE.md`) que o agente lê no início de t
 - **Teste instável vai para quarentena com issue aberta.** Nunca se esconde instabilidade com `retry`.
 - **Isolamento entre clientes nunca entra em quarentena.** Uma falha ali bloqueia o merge, sem exceção.
 - **Todo defeito corrigido ganha um teste de regressão** que falhava antes da correção.
-- **Nunca pular os ganchos do Git** (`--no-verify`) e **nunca mesclar sem CI verde e a minha aprovação.**
+- **Nunca pular os ganchos do Git** (`--no-verify`) e **nunca mesclar sem CI verde** (até 02/12/2026, também sem a minha aprovação a cada merge).
 
 ## O ritual de cada entrega
 
@@ -30,7 +30,7 @@ Ficam num arquivo de instruções (`CLAUDE.md`) que o agente lê no início de t
 2. Branch própria e implementação.
 3. Pirâmide completa: unitário, integração com banco e fila reais, contrato, E2E com acessibilidade e mutação.
 4. Relatório com o que foi instalado, os arquivos, as decisões, os testes por camada e as pendências, sem eufemismo.
-5. Pull request, CI verde e merge só com a minha aprovação.
+5. Pull request, CI verde e merge, feito pelo agente só com todos os gates verdes.
 
 ## Quando precisei corrigir o rumo
 

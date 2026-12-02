@@ -2,7 +2,7 @@
 
 [← Voltar ao início](README.md)
 
-O projeto avança em **blocos**. Cada bloco segue o mesmo ritual: plano aprovado, branch, implementação, testes, relatório, pull request e merge só com o pipeline verde e a minha aprovação. Esta tabela ganha uma linha a cada bloco, e um teste no pipeline barra o pull request se ela ficar para trás.
+O projeto avança em **blocos**. Cada bloco segue o mesmo ritual: plano aprovado, branch, implementação, testes, relatório, pull request e merge só com o pipeline verde. Até 02/12/2026, cada merge esperou a minha aprovação; desde então, o agente faz o merge sozinho quando todos os gates estão verdes. Esta tabela ganha uma linha a cada bloco, e um teste no pipeline barra o pull request se ela ficar para trás.
 
 | Bloco | Data | O que entregou | Destaque de qualidade |
 |---|---|---|---|

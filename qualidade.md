@@ -38,7 +38,7 @@ A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mut
 - **Alterou o que já existe, revisa os testes:** quando um pull request muda código que já existia, os testes de todas as camadas são revistos e a mutação do pacote roda completa.
 - O pipeline avisa quando uma rodada passa de 12 minutos, com folga antes do limite de 20.
 - Desde o bloco 10E, os pacotes de mutação curta dividem uma máquina, um depois do outro: menos instalações e menos minutos cobrados, com os mesmos mutantes.
-- O merge não roda a mutação de novo: a base que vale para os próximos pull requests vem do resultado do próprio pull request, já aprovado.
+- O merge não roda a mutação de novo: a base que vale para os próximos pull requests vem do resultado do próprio pull request, já verde.
 
 A história de como chegamos aqui está no [case da mutação no pipeline](cases/mutacao-no-ci.md).
 

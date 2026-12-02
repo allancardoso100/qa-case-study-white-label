@@ -9,17 +9,17 @@ Esta vitrine mostra **como a qualidade foi construída**, não só o resultado.
 
 ## Em 30 segundos
 
-Números de 02/12/2026, depois do bloco 10E (pull request #34):
+Números de 02/12/2026, depois do bloco 11A (pull request #33):
 
 | O quê | Resultado |
 |---|---|
-| Testes automatizados | **4.153** |
+| Testes automatizados | **4.597** |
 | Formato da pirâmide | 81% unitário · 16% integração · 3% contrato e E2E |
-| Mutation score (StrykerJS) | **100%** em sete pacotes (7.199 mutantes avaliados) |
-| Testes de contrato (Pact) | 73, entre o site, o painel e os serviços |
-| E2E (Playwright + axe) | 56 jornadas, **zero** violações graves de acessibilidade; em todo pull request com código, sem filtro, e toda semana em 4 navegadores |
+| Mutation score (StrykerJS) | **100%** em oito pacotes (7.998 mutantes avaliados) |
+| Testes de contrato (Pact) | 91, entre o site, o painel e os serviços |
+| E2E (Playwright + axe) | 58 jornadas, **zero** violações graves de acessibilidade; em todo pull request com código, sem filtro, e toda semana em 4 navegadores |
 | Isolamento entre construtoras | Suíte obrigatória `@isolamento` em todo endpoint com dados de cliente |
-| Decisões registradas | 41 ADRs (registros de decisão de arquitetura) |
+| Decisões registradas | 42 ADRs (registros de decisão de arquitetura) |
 | Gates no CI | 11, incluindo cobertura, mutação, contratos, acessibilidade e segredos |
 | Guardas do repositório | 10 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
 
@@ -42,6 +42,7 @@ Além do site público, já existem:
 - o envio de logo, ícone da aba, capa e imagem de compartilhamento: cada imagem é conferida pelo conteúdo, refeita no servidor sem a localização GPS da foto e fica privada até a publicação;
 - as fotos e plantas dos empreendimentos, pelo mesmo caminho seguro, em tamanhos prontos para cada aparelho, e fora do ar quando o empreendimento é despublicado;
 - a seção "Onde comprar ou alugar" na página do empreendimento: a construtora escolhe quem vende cada empreendimento, e o site leva ao anúncio do parceiro, contando os cliques sem guardar dado pessoal. O parceiro não tem login, e a plataforma não controla estoque: a disponibilidade fica com quem vende.
+- o formulário "Tenho interesse" no site, com aviso de privacidade e consentimento: a construtora acompanha os contatos no painel e apaga os dados quando o titular pede; o operador da plataforma vê só quantidades.
 
 <details>
 <summary>Mais telas: página do empreendimento, login e documentação da API</summary>
@@ -82,6 +83,10 @@ Teste bom é o que encontra problema. Alguns exemplos reais:
 | O serviço de construtoras deixaria de subir com o armazenamento de imagens fora do ar, derrubando o site inteiro | **Teste de integração** que sobe o serviço com as dependências desligadas | O armazenamento passou a ser preparado em segundo plano; só o envio de imagem falha até ele voltar |
 | O envio de imagens do site passava na máquina local e recebia erro 500 no pipeline: o armazenamento reserva volumes de 30 GB por bucket, e o disco pequeno do CI só comportava o bucket do catálogo | **E2E no CI** | Volumes de 256 MB, um teste de integração com disco limitado a 8 GB que falhava antes da correção e um **teste-guarda** que mantém iguais o armazenamento do pipeline e o dos testes |
 | Um teste de privacidade da vitrine garantia que nenhum identificador interno aparecia na resposta, mas usava endereços de imagem fictícios (`teste/fachada.svg`) e nunca pegaria um identificador no endereço | **Revisão do teste** ao trocar as imagens por imagens enviadas de verdade | O endereço da imagem deixou de levar o identificador do empreendimento, e o teste passou a usar imagens reais |
+| Dois campos do formulário de contato tinham o **mesmo nome para leitores de tela** ("E-mail": o campo e a opção de retorno) | **Unitário** do formulário (Testing Library, por papel e rótulo) | As opções viraram "Por e-mail", "Por ligação" e "Pelo WhatsApp" |
+| A guarda que exige rótulo em português para cada ação do histórico **não enxergava** as ações de contatos e passaria em verde sem os rótulos | **Revisão da guarda** ao criar o serviço novo | A guarda passou a reconhecer o prefixo, com teste de que ela acha as ações novas |
+| Caracteres invisíveis foram parar **literalmente** num teste, quando a ferramenta de escrita converteu os escapes `\u200B` no próprio caractere | **Guarda de caracteres invisíveis** (Trojan Source) | Escapes em texto, conferidos byte a byte |
+| Um teste de integração da lista de contatos só passava porque havia **menos de 20 contatos**: com o relógio fixo, o desempate era aleatório, e o contato podia cair na página 2 | **Rodada completa da integração**, depois de a matriz de perfis criar mais dados | O teste ganhou uma construtora só dele |
 | Mover uma foto com posição negativa tiraria a última foto da galeria e a poria na frente (`splice(-1)` conta do fim) | **Unitário** da galeria, antes de a tela existir | A posição é conferida antes de mexer na lista |
 | Um logo horizontal, o formato mais comum, sairia achatado num quadrado de 48 × 48 no topo do site | **Revisão da tela** antes do E2E | Altura fixa e largura pela proporção |
 | O serviço de parceiros esperava do catálogo um campo (o identificador do empreendimento) que a ficha de gestão nunca devolveu: em produção, toda consulta falharia como "catálogo indisponível" | **Contrato (Pact)**, na verificação pelo catálogo | O serviço passou a usar o endereço curto do empreendimento, que não muda e é o que a vitrine já conhece; o painel também deixou de esperar o campo |

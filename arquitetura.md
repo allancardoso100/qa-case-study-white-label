@@ -22,6 +22,7 @@ flowchart TB
         users["user-service<br/><i>equipe, convites, limite do pacote</i>"]
         audit["audit-service<br/><i>histórico imutável</i>"]
         partner["partner-service<br/><i>parceiros, canais de venda<br/>e cliques sem dado pessoal</i>"]
+        leads["lead-service<br/><i>contatos com LGPD:<br/>consentimento e exclusão</i>"]
     end
 
     keycloak["Keycloak<br/><i>login OIDC e perfis</i>"]
@@ -30,20 +31,22 @@ flowchart TB
     dbs[("PostgreSQL<br/><i>um banco por serviço</i>")]
 
     usuario --> traefik --> site & backoffice
-    site -->|"HTTP / OpenAPI"| tenant & catalog & partner
+    site -->|"HTTP / OpenAPI"| tenant & catalog & partner & leads
     backoffice -->|"login"| keycloak
-    backoffice -->|"HTTP + JWT"| tenant & catalog & users & audit & partner
-    users & partner -->|"conta de leitura"| tenant
+    backoffice -->|"HTTP + JWT"| tenant & catalog & users & audit & partner & leads
+    users & partner & leads -->|"conta de leitura"| tenant
     partner -->|"token de quem age"| catalog
+    leads -->|"ficha pública"| catalog
     users -->|"administração"| keycloak
     catalog & partner --> s3
-    tenant & catalog & users & audit & partner --> dbs
-    catalog & users & tenant & partner -.->|"audit-entry.recorded.v1"| rabbit
+    tenant & catalog & users & audit & partner & leads --> dbs
+    catalog & users & tenant & partner & leads -.->|"audit-entry.recorded.v1"| rabbit
+    leads -.->|"lead.received.v1"| rabbit
     tenant -.->|"tenant.suspended.v1"| rabbit
     rabbit -.-> audit & users
 ```
 
-Próximos blocos: contatos (leads) com LGPD, ambiente completo em containers e testes de segurança dinâmicos. O portal do parceiro saiu do roteiro no bloco 10B: o parceiro não tem login, e a plataforma não controla estoque. A situação de cada bloco está na [linha do tempo](linha-do-tempo.md).
+O `lead-service` (bloco 11A) recebe os contatos deixados no site com consentimento: só a construtora vê o dado pessoal, o operador da plataforma vê só quantidades, e a exclusão a pedido do titular apaga o dado de verdade. Próximos blocos: o aviso por e-mail e a remoção automática dos contatos (11B), ambiente completo em containers e testes de segurança dinâmicos. O portal do parceiro saiu do roteiro no bloco 10B: o parceiro não tem login, e a plataforma não controla estoque. A situação de cada bloco está na [linha do tempo](linha-do-tempo.md).
 
 ## Decisões que moldam a qualidade
 

@@ -19,15 +19,15 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-Números de 01/12/2026 (bloco 10B):
+Números de 02/12/2026 (bloco 10E):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.307 | 80% |
+| Unitário | Vitest, Testing Library | 3.346 | 81% |
 | Integração | Testcontainers, Supertest | 678 | 16% |
 | Contrato | Pact | 73 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 56 | |
-| **Total** | | **4.114** | |
+| **Total** | | **4.153** | |
 
 A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos sete pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria e parceiros), com 7.199 mutantes avaliados.
 
@@ -38,6 +38,7 @@ A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mut
 - **Alterou o que já existe, revisa os testes:** quando um pull request muda código que já existia, os testes de todas as camadas são revistos e a mutação do pacote roda completa.
 - O pipeline avisa quando uma rodada passa de 12 minutos, com folga antes do limite de 20.
 - Desde o bloco 10E, os pacotes de mutação curta dividem uma máquina, um depois do outro: menos instalações e menos minutos cobrados, com os mesmos mutantes.
+- O merge não roda a mutação de novo: a base que vale para os próximos pull requests vem do resultado do próprio pull request, já aprovado.
 
 A história de como chegamos aqui está no [case da mutação no pipeline](cases/mutacao-no-ci.md).
 
@@ -54,7 +55,7 @@ Alguns testes não testam o produto: testam o próprio projeto. Cada um nasceu d
 | Rótulos do histórico | Uma ação nova aparecer no painel com o código técnico em vez do texto em português |
 | Caracteres invisíveis | Caracteres de controle e de direção de texto escondidos no código (Trojan Source) |
 | Vitrine em dia | Esta vitrine ficar para trás, apontar para fora de si mesma ou citar algo privado |
-| Esteira econômica | Uma economia de minutos esconder resultado (cache num teste que lê arquivos de fora do pacote, relatório completo guardado só quando tudo passa) ou um gate sumir do caminho curto da documentação |
+| Esteira econômica | Uma economia de minutos esconder resultado (cache num teste que lê arquivos de fora do pacote, relatório completo guardado só quando tudo passa), um gate sumir do caminho curto ou do filtro por pacotes afetados, contratos e E2E passarem a ser filtrados, ou código de terceiros rodar no computador próprio |
 | Contratos sem sobra | Uma interação removida do teste do consumidor continuar no contrato e cobrar do provedor uma rota que não existe mais |
 | Mesmo ambiente nos testes | Os testes de integração rodarem com outra versão do banco ou outro comando de armazenamento que o ambiente local e o pipeline |
 

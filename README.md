@@ -9,17 +9,17 @@ Esta vitrine mostra **como a qualidade foi construída**, não só o resultado.
 
 ## Em 30 segundos
 
-Números de 01/12/2026, depois do bloco 10B (pull request #32):
+Números de 02/12/2026, depois do bloco 10E (pull request #34):
 
 | O quê | Resultado |
 |---|---|
-| Testes automatizados | **4.114** (o bloco 10B removeu funcionalidade, e os testes dela saíram junto, cada um com o motivo) |
-| Formato da pirâmide | 80% unitário · 16% integração · 3% contrato e E2E |
+| Testes automatizados | **4.153** |
+| Formato da pirâmide | 81% unitário · 16% integração · 3% contrato e E2E |
 | Mutation score (StrykerJS) | **100%** em sete pacotes (7.199 mutantes avaliados) |
 | Testes de contrato (Pact) | 73, entre o site, o painel e os serviços |
-| E2E (Playwright + axe) | 56 jornadas, **zero** violações graves de acessibilidade; toda semana em 4 navegadores |
+| E2E (Playwright + axe) | 56 jornadas, **zero** violações graves de acessibilidade; em todo pull request com código, sem filtro, e toda semana em 4 navegadores |
 | Isolamento entre construtoras | Suíte obrigatória `@isolamento` em todo endpoint com dados de cliente |
-| Decisões registradas | 39 ADRs (registros de decisão de arquitetura) |
+| Decisões registradas | 40 ADRs (registros de decisão de arquitetura) |
 | Gates no CI | 11, incluindo cobertura, mutação, contratos, acessibilidade e segredos |
 | Guardas do repositório | 10 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
 
@@ -91,6 +91,8 @@ Teste bom é o que encontra problema. Alguns exemplos reais:
 | Um leitor de tela ouviria "Ver anúnciode Imobiliária…": o espaço antes do texto escondido se perdia | **Unitário** do componente, pelo nome acessível do link | O botão ganhou um rótulo acessível que começa pelo texto visível |
 | O cache do Turborepo dava verde às guardas do repositório reaproveitando um resultado antigo: elas leem arquivos de fora do próprio pacote, que a chave do cache não considerava. Com um ADR novo e a vitrine desatualizada, o portão local passava | **Revisão** do resultado, rodando a guarda da vitrine sozinha | As guardas passaram a rodar sempre, sem cache, com um teste-guarda que falhava antes da correção |
 | A importação de unidades passou a devolver um campo novo (os avisos), mas a documentação OpenAPI da API não o descrevia | **Integração**, com um teste novo que compara os campos documentados com os devolvidos | Campo documentado; o teste falhava antes |
+| Rodar o E2E no computador próprio **apagaria os dados do ambiente local** do dono do produto: os dois usavam o mesmo nome de projeto no Docker, e a limpeza do fim do job remove os volumes | **Análise antes de ligar o runner próprio** | O E2E do pipeline usa um projeto Docker só dele, confere as portas antes de subir e desmonta só o que criou; um **teste-guarda** impede a volta do nome compartilhado |
+| O passo que guarda a base da mutação derrubaria o job sem nenhuma mensagem quando o último pacote da lista não tinha resultado: o teste do fim do laço falhava, e o modo estrito do bash encerrava o passo | **Execução local** do passo em bash, antes do primeiro pipeline | Laço reescrito e um **teste-guarda** que falhava com a forma antiga |
 | Esta vitrine ficou quatro blocos sem atualização, porque dependia de alguém lembrar | **Revisão do dono do produto** | A revisão entrou no ritual de cada bloco, com teste-guarda e publicação automática no merge |
 
 ## Navegue pela vitrine

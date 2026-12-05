@@ -19,15 +19,15 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-Números de 04/12/2026 (bloco 11B):
+Números de 05/12/2026 (bloco 12A):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.874 | 81% |
+| Unitário | Vitest, Testing Library | 3.902 | 81% |
 | Integração | Testcontainers, Supertest | 753 | 16% |
 | Contrato | Pact | 94 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 58 | |
-| **Total** | | **4.779** | |
+| **Total** | | **4.807** | |
 
 A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos oito pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria, parceiros e contatos), com 8.375 mutantes avaliados.
 
@@ -57,7 +57,9 @@ Alguns testes não testam o produto: testam o próprio projeto. Cada um nasceu d
 | Vitrine em dia | Esta vitrine ficar para trás, apontar para fora de si mesma ou citar algo privado |
 | Esteira econômica | Uma economia de minutos esconder resultado (cache num teste que lê arquivos de fora do pacote, relatório completo guardado só quando tudo passa), um gate sumir do caminho curto ou do filtro por pacotes afetados, contratos e E2E passarem a ser filtrados, ou código de terceiros rodar no computador próprio |
 | Contratos sem sobra | Uma interação removida do teste do consumidor continuar no contrato e cobrar do provedor uma rota que não existe mais |
-| Mesmo ambiente nos testes | Os testes de integração rodarem com outra versão do banco ou outro comando de armazenamento que o ambiente local e o pipeline |
+| Mesmo ambiente nos testes | Os testes de integração rodarem com outra versão do banco, da mensageria, do login, da caixa de e-mail ou do armazenamento que o ambiente real (toda imagem do Docker Compose citada no código precisa ter a mesma versão) |
+| Variáveis pelo shell | Uma linha do `.env.example` que o Node lê, mas o shell do pipeline não carrega |
+| Imagens dos containers | Um serviço novo sem imagem ou sem migração, uma imagem final rodando como administrador ou com o npm, a versão do Node mudando sozinha, ou o job do CI perdendo o teste de fumaça ou a varredura de vulnerabilidades |
 
 ## Quality gates
 

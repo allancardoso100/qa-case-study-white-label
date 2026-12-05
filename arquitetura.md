@@ -29,6 +29,7 @@ flowchart TB
     rabbit[["RabbitMQ<br/><i>eventos com outbox</i>"]]
     s3[("S3<br/><i>fotos, plantas e logos</i>")]
     dbs[("PostgreSQL<br/><i>um banco por serviço</i>")]
+    tempo[("Tempo + Grafana<br/><i>rastreamentos (OpenTelemetry)</i>")]
 
     usuario --> traefik --> site & backoffice
     site -->|"HTTP / OpenAPI"| tenant & catalog & partner & leads
@@ -44,9 +45,10 @@ flowchart TB
     leads -.->|"lead.received.v1"| rabbit
     tenant -.->|"tenant.suspended.v1"| rabbit
     rabbit -.-> audit & users
+    frontends & servicos -.->|"OTLP"| tempo
 ```
 
-O `lead-service` (bloco 11A) recebe os contatos deixados no site com consentimento: só a construtora vê o dado pessoal, o operador da plataforma vê só quantidades, e a exclusão a pedido do titular apaga o dado de verdade. Próximos blocos: o aviso por e-mail e a remoção automática dos contatos (11B), ambiente completo em containers e testes de segurança dinâmicos. O portal do parceiro saiu do roteiro no bloco 10B: o parceiro não tem login, e a plataforma não controla estoque. A situação de cada bloco está na [linha do tempo](linha-do-tempo.md).
+O `lead-service` (bloco 11A) recebe os contatos deixados no site com consentimento: só a construtora vê o dado pessoal, o operador da plataforma vê só quantidades, e a exclusão a pedido do titular apaga o dado de verdade. Depois vieram o aviso por e-mail e a remoção automática dos contatos (11B), o sistema inteiro em containers (12A) e o ataque simulado no pipeline (13A). Desde o bloco 13B, toda ação deixa um rastreamento no Tempo: uma busca no site aparece no Grafana como um caminho só, com o tempo do site, de cada serviço e de cada consulta ao banco, e cada linha de log leva o identificador desse caminho. Antes de sair do processo, todo rastreamento passa por um filtro que tira consulta, credenciais, cabeçalhos e o IP do visitante. O portal do parceiro saiu do roteiro no bloco 10B: o parceiro não tem login, e a plataforma não controla estoque. A situação de cada bloco está na [linha do tempo](linha-do-tempo.md).
 
 ## Decisões que moldam a qualidade
 

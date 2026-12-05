@@ -19,15 +19,15 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-Números de 05/12/2026 (bloco 13A):
+Números de 05/12/2026 (bloco 13B):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.950 | 81% |
-| Integração | Testcontainers, Supertest | 753 | 16% |
+| Unitário | Vitest, Testing Library | 4.046 | 82% |
+| Integração | Testcontainers, Supertest | 764 | 15% |
 | Contrato | Pact | 94 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 58 | |
-| **Total** | | **4.855** | |
+| **Total** | | **4.962** | |
 
 A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos oito pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria, parceiros e contatos), com 8.375 mutantes avaliados.
 
@@ -61,6 +61,7 @@ Alguns testes não testam o produto: testam o próprio projeto. Cada um nasceu d
 | Variáveis pelo shell | Uma linha do `.env.example` que o Node lê, mas o shell do pipeline não carrega |
 | Imagens dos containers | Um serviço novo sem imagem ou sem migração, uma imagem final rodando como administrador ou com o npm, a versão do Node mudando sozinha, ou o job do CI perdendo o teste de fumaça ou a varredura de vulnerabilidades |
 | Ataque simulado | O ataque do OWASP ZAP sair do pipeline, rodar sem as construtoras fictícias, perder um dos alvos ou a versão fixa, ou uma exceção entrar sem motivo escrito |
+| Rastreamento | Um serviço ou aplicação subir sem o rastreamento ou sem o identificador no log, o filtro de privacidade sair do caminho, uma instrumentação ligar a gravação de cabeçalhos ou dos valores das consultas, o Tempo ou o Grafana ficarem expostos fora da máquina, ou a verificação no pipeline deixar de olhar o nome e os atributos dos registros |
 
 ## Quality gates
 

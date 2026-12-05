@@ -19,17 +19,17 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-Números de 02/12/2026 (bloco 11A):
+Números de 04/12/2026 (bloco 11B):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.717 | 81% |
-| Integração | Testcontainers, Supertest | 731 | 16% |
-| Contrato | Pact | 91 | 3% (com E2E) |
+| Unitário | Vitest, Testing Library | 3.874 | 81% |
+| Integração | Testcontainers, Supertest | 753 | 16% |
+| Contrato | Pact | 94 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 58 | |
-| **Total** | | **4.597** | |
+| **Total** | | **4.779** | |
 
-A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos oito pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria, parceiros e contatos), com 7.998 mutantes avaliados.
+A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos oito pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria, parceiros e contatos), com 8.375 mutantes avaliados.
 
 ### Como a mutação cabe no orçamento
 

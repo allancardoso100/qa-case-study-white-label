@@ -9,19 +9,19 @@ Esta vitrine mostra **como a qualidade foi construída**, não só o resultado.
 
 ## Em 30 segundos
 
-Números de 02/12/2026, depois do bloco 11A (pull request #33):
+Números de 04/12/2026, depois do bloco 11B (pull request #37):
 
 | O quê | Resultado |
 |---|---|
-| Testes automatizados | **4.597** |
+| Testes automatizados | **4.779** |
 | Formato da pirâmide | 81% unitário · 16% integração · 3% contrato e E2E |
-| Mutation score (StrykerJS) | **100%** em oito pacotes (7.998 mutantes avaliados) |
-| Testes de contrato (Pact) | 91, entre o site, o painel e os serviços |
+| Mutation score (StrykerJS) | **100%** em oito pacotes (8.375 mutantes avaliados) |
+| Testes de contrato (Pact) | 94, entre o site, o painel e os serviços |
 | E2E (Playwright + axe) | 58 jornadas, **zero** violações graves de acessibilidade; em todo pull request com código, sem filtro, e toda semana em 4 navegadores |
 | Isolamento entre construtoras | Suíte obrigatória `@isolamento` em todo endpoint com dados de cliente |
-| Decisões registradas | 42 ADRs (registros de decisão de arquitetura) |
+| Decisões registradas | 43 ADRs (registros de decisão de arquitetura) |
 | Gates no CI | 11, incluindo cobertura, mutação, contratos, acessibilidade e segredos |
-| Guardas do repositório | 10 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
+| Guardas do repositório | 11 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
 
 Esta vitrine é revista a cada bloco, e um teste no pipeline barra o pull request se ela ficar para trás. Veja a [linha do tempo](linha-do-tempo.md).
 

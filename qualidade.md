@@ -19,15 +19,15 @@ A estratégia parte de um princípio simples: **prevenir antes de detectar**, e 
 
 ## A pirâmide hoje
 
-Números de 05/12/2026 (bloco 12A):
+Números de 05/12/2026 (bloco 13A):
 
 | Camada | Ferramentas | Testes | Parcela |
 |---|---|---:|---:|
-| Unitário | Vitest, Testing Library | 3.902 | 81% |
+| Unitário | Vitest, Testing Library | 3.950 | 81% |
 | Integração | Testcontainers, Supertest | 753 | 16% |
 | Contrato | Pact | 94 | 3% (com E2E) |
 | E2E com acessibilidade | Playwright + axe-core | 58 | |
-| **Total** | | **4.807** | |
+| **Total** | | **4.855** | |
 
 A mutação (StrykerJS) roda sobre o domínio e os casos de uso: **100%** de mutation score nos oito pacotes com mutação (painel, biblioteca de imagens e serviços de catálogo, construtoras, usuários, auditoria, parceiros e contatos), com 8.375 mutantes avaliados.
 
@@ -60,6 +60,7 @@ Alguns testes não testam o produto: testam o próprio projeto. Cada um nasceu d
 | Mesmo ambiente nos testes | Os testes de integração rodarem com outra versão do banco, da mensageria, do login, da caixa de e-mail ou do armazenamento que o ambiente real (toda imagem do Docker Compose citada no código precisa ter a mesma versão) |
 | Variáveis pelo shell | Uma linha do `.env.example` que o Node lê, mas o shell do pipeline não carrega |
 | Imagens dos containers | Um serviço novo sem imagem ou sem migração, uma imagem final rodando como administrador ou com o npm, a versão do Node mudando sozinha, ou o job do CI perdendo o teste de fumaça ou a varredura de vulnerabilidades |
+| Ataque simulado | O ataque do OWASP ZAP sair do pipeline, rodar sem as construtoras fictícias, perder um dos alvos ou a versão fixa, ou uma exceção entrar sem motivo escrito |
 
 ## Quality gates
 
@@ -76,7 +77,7 @@ Todos verificados automaticamente no CI. Sem eles verdes, não há merge.
 | G7 | Contratos verificados pelo provedor | Todos |
 | G8 | Acessibilidade (WCAG 2.1 A e AA) | 0 violações graves ou críticas |
 | G9 | Segredos no repositório (gitleaks) | 0 |
-| G10 | Vulnerabilidades (pnpm audit, Trivy, Semgrep) | 0 altas ou críticas sem justificativa |
+| G10 | Vulnerabilidades (pnpm audit, Trivy, Semgrep) e ataque simulado (OWASP ZAP) | 0 altas ou críticas sem justificativa; no ataque, 0 alerta médio ou alto sem exceção com motivo |
 | G11 | Suíte de isolamento entre clientes | 100%, nunca em quarentena |
 
 > **Cobertura não é meta, é alarme.** Cobertura alta com teste fraco é falsa segurança. Por isso a mutação pesa tanto quanto a cobertura.

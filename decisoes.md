@@ -2,7 +2,7 @@
 
 [← Voltar ao início](README.md)
 
-Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetura): o contexto, as alternativas consideradas, a escolha, as consequências e como migrar no futuro. Em 05/12/2026 eram 44. Estas são as que mais mostram o raciocínio por trás da qualidade.
+Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetura): o contexto, as alternativas consideradas, a escolha, as consequências e como migrar no futuro. Em 05/12/2026 eram 45. Estas são as que mais mostram o raciocínio por trás da qualidade.
 
 | ADR | Decisão | Por quê |
 |---|---|---|
@@ -30,6 +30,7 @@ Toda decisão de arquitetura vira um **ADR** (registro de decisão de arquitetur
 | 0041 | **Esteira econômica, fases 2 e 3: só o que mudou, uma vez** | Cada pull request roda só os pacotes que a mudança afeta, mas as fronteiras que o filtro não enxerga (contratos entre serviços, jornadas E2E e regras de arquitetura) rodam sempre inteiras, e qualquer arquivo de configuração força tudo. O merge de uma branch atualizada não repete o pipeline: a esteira confere que o conteúdo é idêntico ao que já passou. As camadas pesadas podem rodar num computador próprio, com código de terceiros sempre fora dele e recuo automático para o GitHub |
 | 0042 | **Merge pelo agente, só com todos os gates verdes** | Com a esteira madura, a aprovação a cada merge virou espera sem decisão nova. O dono do produto autorizou o agente a mesclar sozinho, com quatro condições conferidas a cada vez: CI e segurança verdes no último commit, job a job; branch em dia; relatório completo; e nenhum pedido para segurar. Decisões de produto, de escopo e de quality gate continuam com ele |
 | 0044 | **O sistema inteiro em containers, testado nas mesmas imagens** | Um Dockerfile só, com a imagem final enxuta e sem administrador, e o Node em versão fixa, atualizada pelo robô de dependências. Uma guarda exige que os testes usem as mesmas versões de banco, mensageria e login do ambiente real: na primeira rodada, achou quatro divergências que ninguém tinha visto |
+| 0045 | **Ataque simulado no pipeline, com exceção sempre justificada** | O OWASP ZAP navega pelo site de uma construtora fictícia e pelo painel, com o sistema em containers, e todo alerta de risco médio ou alto barra o merge. Uma exceção vale para um alerta, num lugar e com um trecho conhecido da resposta, sempre com o motivo escrito: a mesma falha em outra página continua barrando. A primeira rodada achou a política de conteúdo do painel quase vazia |
 
 ## O padrão de um ADR
 

@@ -9,19 +9,19 @@ Esta vitrine mostra **como a qualidade foi construída**, não só o resultado.
 
 ## Em 30 segundos
 
-Números de 05/12/2026, depois do bloco 12A (pull request #38):
+Números de 05/12/2026, depois do bloco 13A (pull request #43):
 
 | O quê | Resultado |
 |---|---|
-| Testes automatizados | **4.807** |
+| Testes automatizados | **4.855** |
 | Formato da pirâmide | 81% unitário · 16% integração · 3% contrato e E2E |
 | Mutation score (StrykerJS) | **100%** em oito pacotes (8.375 mutantes avaliados) |
 | Testes de contrato (Pact) | 94, entre o site, o painel e os serviços |
 | E2E (Playwright + axe) | 58 jornadas, **zero** violações graves de acessibilidade; em todo pull request com código, sem filtro, e toda semana em 4 navegadores |
 | Isolamento entre construtoras | Suíte obrigatória `@isolamento` em todo endpoint com dados de cliente |
-| Decisões registradas | 44 ADRs (registros de decisão de arquitetura) |
+| Decisões registradas | 45 ADRs (registros de decisão de arquitetura) |
 | Gates no CI | 11, incluindo cobertura, mutação, contratos, acessibilidade e segredos |
-| Guardas do repositório | 12 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, imagens dos containers, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
+| Guardas do repositório | 13 testes que conferem o próprio projeto: pipeline, economia de minutos sem perder gate, variáveis de ambiente, contratos, imagens dos containers, ataque simulado, versões do ambiente de teste, rótulos, caracteres invisíveis e esta vitrine |
 
 Esta vitrine é revista a cada bloco, e um teste no pipeline barra o pull request se ela ficar para trás. Veja a [linha do tempo](linha-do-tempo.md).
 
@@ -43,7 +43,7 @@ Além do site público, já existem:
 - as fotos e plantas dos empreendimentos, pelo mesmo caminho seguro, em tamanhos prontos para cada aparelho, e fora do ar quando o empreendimento é despublicado;
 - a seção "Onde comprar ou alugar" na página do empreendimento: a construtora escolhe quem vende cada empreendimento, e o site leva ao anúncio do parceiro, contando os cliques sem guardar dado pessoal. O parceiro não tem login, e a plataforma não controla estoque: a disponibilidade fica com quem vende.
 - o formulário "Tenho interesse" no site, com aviso de privacidade e consentimento: a construtora acompanha os contatos no painel e apaga os dados quando o titular pede; o operador da plataforma vê só quantidades. A construtora recebe um aviso por e-mail sem dado do visitante, os dados somem sozinhos no fim do prazo de guarda e o administrador exporta a lista em planilha;
-- o sistema inteiro em containers: os seis serviços, o painel e o site sobem com um comando, iguais em qualquer máquina com Docker, e o pipeline prova as imagens com um teste de fumaça e uma varredura de vulnerabilidades.
+- o sistema inteiro em containers: os seis serviços, o painel e o site sobem com um comando, iguais em qualquer máquina com Docker, e o pipeline prova as imagens com um teste de fumaça e uma varredura de vulnerabilidades, e ataca o site e o painel no ar com o OWASP ZAP antes do merge.
 
 <details>
 <summary>Mais telas: página do empreendimento, login e documentação da API</summary>
@@ -102,6 +102,7 @@ Teste bom é o que encontra problema. Alguns exemplos reais:
 | O passo que guarda a base da mutação derrubaria o job sem nenhuma mensagem quando o último pacote da lista não tinha resultado: o teste do fim do laço falhava, e o modo estrito do bash encerrava o passo | **Execução local** do passo em bash, antes do primeiro pipeline | Laço reescrito e um **teste-guarda** que falhava com a forma antiga |
 | Quatro imagens usadas nos testes de integração estavam **atrás das versões do ambiente real**: o robô de atualização mexia no arquivo do Docker Compose, mas não nas versões escritas no código dos testes. A integração testava um sistema diferente do que roda | **Guarda nova**, que compara toda imagem do Compose com as citadas no código, na primeira rodada | Versões alinhadas e a integração inteira (3.533 testes) rodada de novo; agora uma atualização do Compose só passa com os testes acompanhando |
 | A primeira varredura de vulnerabilidades das imagens **reprovou todas as oito**: a imagem oficial do Node, mesmo a mais nova, vinha sem correções de segurança já publicadas do sistema operacional e com o npm, que trazia um `tar` vulnerável e não é usado para rodar o sistema | **Trivy** sobre as imagens construídas, antes do primeiro pipeline | Uma base de execução que aplica as correções e tira o npm, conferida por **teste-guarda**; a varredura passou a rodar no pipeline toda semana |
+| O painel tinha uma política de segurança de conteúdo **só contra ser embutido em outro site**: scripts e estilos ficavam sem restrição, e o site aceitava imagens de qualquer endereço | **Ataque simulado** (OWASP ZAP) contra o sistema em containers, na primeira rodada | Política completa no painel, com uma chave nova a cada página para os scripts, e imagens só do armazenamento próprio; cada achado com teste de regressão |
 | Esta vitrine ficou quatro blocos sem atualização, porque dependia de alguém lembrar | **Revisão do dono do produto** | A revisão entrou no ritual de cada bloco, com teste-guarda e publicação automática no merge |
 
 ## Navegue pela vitrine
